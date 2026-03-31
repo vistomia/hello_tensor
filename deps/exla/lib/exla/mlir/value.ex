@@ -132,6 +132,33 @@ defmodule EXLA.MLIR.Value do
     conjugate: "chlo.conj"
   }
 
+  def send(%Value{function: func} = operand, out_typespec) do
+    operands = [operand]
+    result_types = typespecs_to_mlir_types([out_typespec])
+
+    attributes = [
+      call_target_name: attr_string("send_call"),
+      api_version: attr_i32(4)
+    ]
+
+    op(func, "stablehlo.custom_call", operands, result_types, attributes: attributes)
+    |> one!()
+  end
+
+
+  def recv(%Value{function: func} = operand, out_typespec) do
+    operands = [operand]
+    result_types = typespecs_to_mlir_types([out_typespec])
+
+    attributes = [
+      call_target_name: attr_string("recv_call"),
+      api_version: attr_i32(4)
+    ]
+
+    op(func, "stablehlo.custom_call", operands, result_types, attributes: attributes)
+    |> one!()
+  end
+
   for {op, op_name} <- @unary_ops do
     def unquote(op)(%Value{function: func} = operand, typespec) do
       result_types = typespecs_to_mlir_types([typespec])

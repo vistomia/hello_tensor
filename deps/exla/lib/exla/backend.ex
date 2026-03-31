@@ -340,7 +340,8 @@ defmodule EXLA.Backend do
       [:cosh, :sinh, :tanh, :acos, :asin, :atan, :acosh, :asinh, :atanh] ++
       [:sqrt, :rsqrt, :cbrt, :is_nan, :is_infinity, :erf, :erfc, :erf_inv] ++
       [:abs, :bitwise_not, :ceil, :conjugate, :floor, :negate, :round, :sign] ++
-      [:count_leading_zeros, :population_count, :real, :imag]
+      [:count_leading_zeros, :population_count, :real, :imag] ++
+      [:send, :recv]
 
   callbacks =
     [

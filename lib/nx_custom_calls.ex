@@ -25,6 +25,9 @@ defmodule NxCustomCalls do
     tensor = Nx.tensor([[8, 1], [8, 1]])
     tensor2 = Nx.tensor([[1.3, 1], [1, 1]])
     tensor3 = tensor + tensor2
-    print_expr(tensor3, label: "Result Expression")
+    tensor4 = Nx.send(tensor3)
+    tensor5 = tensor3 + tensor4
+    tensor6 = Nx.recv(tensor5)
+    print_expr(tensor6, label: "Result Expression")
   end
 end

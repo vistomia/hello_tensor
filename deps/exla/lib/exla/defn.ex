@@ -1138,7 +1138,8 @@ defmodule EXLA.Defn do
   @unary_op [:exp, :expm1, :log, :log1p, :sigmoid, :cos, :sin, :tan, :tanh, :sqrt, :rsqrt, :cbrt] ++
               [:bitwise_not, :count_leading_zeros, :population_count, :cosh, :sinh, :acos] ++
               [:asin, :atan, :floor, :ceil, :round, :acosh, :asinh, :atanh, :erf] ++
-              [:erfc, :erf_inv, :conjugate]
+              [:erfc, :erf_inv, :conjugate] ++
+              [:send, :recv]
 
   defp to_operator(op, [%Value{} = arg], %{type: type} = ans, _state)
        when op in @unary_op do

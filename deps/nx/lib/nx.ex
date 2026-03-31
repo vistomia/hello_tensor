@@ -454,6 +454,27 @@ defmodule Nx do
 
   @non_finite [:neg_infinity, :infinity, :nan]
 
+
+  def send(tensor) do
+    tensor = to_tensor(tensor)
+
+    apply_vectorized(tensor, fn tensor ->
+      %{type: type, shape: shape, names: names} = tensor
+      out = %T{type: type, shape: shape, names: names}
+      impl!(tensor).send(out, tensor)
+    end)
+  end
+
+  def recv(tensor) do
+    tensor = to_tensor(tensor)
+
+    apply_vectorized(tensor, fn tensor ->
+      %{type: type, shape: shape, names: names} = tensor
+      out = %T{type: type, shape: shape, names: names}
+      impl!(tensor).recv(out, tensor)
+    end)
+  end
+
   @doc """
   Checks whether the value is a valid numerical value.
 

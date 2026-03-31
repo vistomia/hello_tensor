@@ -32,6 +32,18 @@ defmodule Nx.BinaryBackend do
     opts
   end
 
+  ## MPI Binary
+
+  def send(out, tensor, _axes) do
+    IO.puts "send"
+    from_binary(out, to_binary(tensor))
+  end
+
+  def recv(out, tensor, _axes) do
+    IO.puts "recv"
+    from_binary(out, to_binary(tensor))
+  end
+
   ## Creation
 
   @impl true

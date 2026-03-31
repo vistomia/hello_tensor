@@ -792,7 +792,8 @@ defmodule Nx.Defn.Expr do
       [:acosh, :asinh, :atanh, :sqrt, :rsqrt, :cbrt, :negate, :sign, :abs, :bitwise_not] ++
       [:is_nan, :is_infinity] ++
       [:conjugate, :population_count, :count_leading_zeros, :floor, :ceil, :round] ++
-      [:erf, :erfc, :erf_inv, :acos, :asin, :atan, :bitcast, :real, :imag]
+      [:erf, :erfc, :erf_inv, :acos, :asin, :atan, :bitcast, :real, :imag] ++
+      [:send, :recv]
 
   for op <- unary_ops do
     @impl true
